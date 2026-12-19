@@ -8,7 +8,7 @@ if (typeof churchData !== 'undefined') {
   "icon": "👥",
   "color": "ldr",
   "description": "이번 주 새벽·수요·금요·주일 예배 담당자",
-  "week": "12/14 — 12/19",
+  "week": "12/21 — 12/26",
   "dawn": {
     "days": [
       "월",
@@ -19,20 +19,20 @@ if (typeof churchData !== 'undefined') {
       "토"
     ],
     "preacher": [
-      "노태규",
-      "노태규",
-      "찬양/노태규",
-      "찬양/정지원",
-      "정지원",
-      "정지원"
+      "윤수신",
+      "윤수신",
+      "찬양/윤수신",
+      "찬양/박정인",
+      "박정인",
+      "박정인"
     ],
     "caption": [
       "최명환",
       "최명환",
       "최명환",
-      "윤수신",
-      "윤수신",
-      "윤수신"
+      "정지원",
+      "정지원",
+      "정지원"
     ],
     "accomp": [
       "민주희",
@@ -44,32 +44,26 @@ if (typeof churchData !== 'undefined') {
     ]
   },
   "wednesday": {
-    "date": "12/16(수)",
-    "preacher": "노태규",
-    "worship": "최명환",
-    "sound": "박정인",
-    "pd": "정지원"
+    "date": "12/23(수)",
+    "preacher": "윤수신",
+    "worship": "박정인",
+    "sound": "최명환",
+    "pd": "노태규"
   },
   "friday": {
-    "date": "12/18(금)",
-    "worship": "윤수신",
-    "pd": "박정인",
-    "caption": "노태규",
-    "prayer": [
-      "박정인",
-      "·",
-      "최명환",
-      "·",
-      "정지원"
-    ]
+    "date": "12/25(금)",
+    "worship": "성탄절",
+    "pd": "",
+    "caption": "",
+    "prayer": []
   },
   "sunday": {
-    "date": "12/20(일)",
-    "firstHost": "노태규",
-    "secondHost": "박정인",
-    "thirdHost": "최명환",
-    "firstPd": "윤수신",
-    "firstCaption": "박정인",
+    "date": "12/27(일)",
+    "firstHost": "최명환",
+    "secondHost": "정지원",
+    "thirdHost": "박정인",
+    "firstPd": "박정인",
+    "firstCaption": "노태규",
     "secondPd": "최명환"
   }
 };
@@ -77,7 +71,7 @@ if (typeof churchData !== 'undefined') {
 
 // ⚠️ 자동 생성 파일입니다. 직접 고치지 마세요. (수정은 scripts/update-schedules.mjs 또는 Notion 원본에서)
 // 원본: 교회 Notion 「주일예배」 「수요예배 담당자」 「금요성령집회」 「생명의삶 본문」
-// 건수: 주일 24 · 수요 23 · 금요 26 · 큐티 118  (같은 내용이면 파일이 그대로라 커밋되지 않습니다)
+// 건수: 주일 24 · 수요 22 · 금요 26 · 큐티 118  (같은 내용이면 파일이 그대로라 커밋되지 않습니다)
 // GitHub Actions(.github/workflows/update-weekly-leaders.yml)가 매주 토요일 아침(KST)에 다시 만듭니다.
 // data.js의 스냅샷 위에 최신 일정만 덮어쓰고, 노션이 준 값이 없는 항목은 기존 값을 그대로 둡니다.
 
@@ -373,13 +367,6 @@ if (typeof churchData !== 'undefined') {
 ]);
 
   mergeByDate(churchData.wednesday && churchData.wednesday.items, [
-  {
-    "date": "2026-08-19",
-    "preacher": "박정인",
-    "worship": "정지원",
-    "sound": "윤수신",
-    "pd": "노태규"
-  },
   {
     "date": "2026-08-26",
     "preacher": "노태규",
@@ -965,11 +952,13 @@ if (typeof churchData !== 'undefined') {
   },
   {
     "date": "2027-01-01",
-    "passage": "눅 1:1~7"
+    "passage": "눅 1:1~7",
+    "title": "목격자들의 증언을 담은 복음서"
   },
   {
     "date": "2027-01-02",
-    "passage": "눅 1:8~25"
+    "passage": "눅 1:8~25",
+    "title": "불가능을 넘어 성취되는 하나님의 약속"
   },
   {
     "date": "2027-01-03",
@@ -977,27 +966,33 @@ if (typeof churchData !== 'undefined') {
   },
   {
     "date": "2027-01-04",
-    "passage": "눅 1:39~56"
+    "passage": "눅 1:39~56",
+    "title": "구원의 소망을 노래하는 복된 여인"
   },
   {
     "date": "2027-01-05",
-    "passage": "눅 1:57~66"
+    "passage": "눅 1:57~66",
+    "title": "주님의 손이 함께하는 사람"
   },
   {
     "date": "2027-01-06",
-    "passage": "눅 1:67~80"
+    "passage": "눅 1:67~80",
+    "title": "죄 사함과 구원의 목적, 예배하는 삶"
   },
   {
     "date": "2027-01-07",
-    "passage": "눅 2:1~7"
+    "passage": "눅 2:1~7",
+    "title": "낮은 자리로 오신 하나님 아들"
   },
   {
     "date": "2027-01-08",
-    "passage": "눅 2:8~20"
+    "passage": "눅 2:8~20",
+    "title": "온 세상을 위한 큰 기쁨의 좋은 소식"
   },
   {
     "date": "2027-01-09",
-    "passage": "눅 2:21~40"
+    "passage": "눅 2:21~40",
+    "title": "메시아를 만난 성령의 사람들"
   },
   {
     "date": "2027-01-10",
@@ -1005,27 +1000,33 @@ if (typeof churchData !== 'undefined') {
   },
   {
     "date": "2027-01-11",
-    "passage": "눅 3:1~6"
+    "passage": "눅 3:1~6",
+    "title": "주님의 길을 준비하는 회개의 세례"
   },
   {
     "date": "2027-01-12",
-    "passage": "눅 3:7~20"
+    "passage": "눅 3:7~20",
+    "title": "심판을 이기는 회개의 열매"
   },
   {
     "date": "2027-01-13",
-    "passage": "눅 3:21~38"
+    "passage": "눅 3:21~38",
+    "title": "다윗의 자손으로 오신 하나님 아들"
   },
   {
     "date": "2027-01-14",
-    "passage": "눅 4:1~15"
+    "passage": "눅 4:1~15",
+    "title": "마귀의 시험, 예수님의 승리"
   },
   {
     "date": "2027-01-15",
-    "passage": "눅 4:16~30"
+    "passage": "눅 4:16~30",
+    "title": "복음에서 멀어지는 선입견과 불순종"
   },
   {
     "date": "2027-01-16",
-    "passage": "눅 4:31~44"
+    "passage": "눅 4:31~44",
+    "title": "치유와 축귀, 메시아의 권위와 능력"
   },
   {
     "date": "2027-01-17",
@@ -1033,27 +1034,33 @@ if (typeof churchData !== 'undefined') {
   },
   {
     "date": "2027-01-18",
-    "passage": "눅 5:12~26"
+    "passage": "눅 5:12~26",
+    "title": "죄를 용서하는 예수님의 권세"
   },
   {
     "date": "2027-01-19",
-    "passage": "눅 5:27~39"
+    "passage": "눅 5:27~39",
+    "title": "새 부대에 담긴, 죄인을 위한 복음"
   },
   {
     "date": "2027-01-20",
-    "passage": "눅 6:1~11"
+    "passage": "눅 6:1~11",
+    "title": "율법의 근본정신을 실천하는 일"
   },
   {
     "date": "2027-01-21",
-    "passage": "눅 6:12~26"
+    "passage": "눅 6:12~26",
+    "title": "하나님 나라의 복을 누리는 삶의 방식"
   },
   {
     "date": "2027-01-22",
-    "passage": "눅 6:27~38"
+    "passage": "눅 6:27~38",
+    "title": "원수를 이웃으로 만드는 사랑의 실천"
   },
   {
     "date": "2027-01-23",
-    "passage": "눅 6:39~49"
+    "passage": "눅 6:39~49",
+    "title": "순종의 열매, 선한 언행과 견고한 인생"
   },
   {
     "date": "2027-01-24",
@@ -1061,27 +1068,33 @@ if (typeof churchData !== 'undefined') {
   },
   {
     "date": "2027-01-25",
-    "passage": "눅 7:11~17"
+    "passage": "눅 7:11~17",
+    "title": "죽은 자를 살리시는 권능의 주님"
   },
   {
     "date": "2027-01-26",
-    "passage": "눅 7:18~35"
+    "passage": "눅 7:18~35",
+    "title": "고정관념을 버리고 진리를 따르는 세대"
   },
   {
     "date": "2027-01-27",
-    "passage": "눅 7:36~50"
+    "passage": "눅 7:36~50",
+    "title": "큰 은혜에 응답하는 깊은 사랑"
   },
   {
     "date": "2027-01-28",
-    "passage": "눅 8:1~18"
+    "passage": "눅 8:1~18",
+    "title": "열매를 맺는 좋은 땅, 착한 마음"
   },
   {
     "date": "2027-01-29",
-    "passage": "눅 8:19~25"
+    "passage": "눅 8:19~25",
+    "title": "주님의 가족은 말씀을 따르며 기적을 봅니다"
   },
   {
     "date": "2027-01-30",
-    "passage": "눅 8:26~39"
+    "passage": "눅 8:26~39",
+    "title": "경제적 손실보다 중요한 한 영혼의 구원"
   },
   {
     "date": "2027-01-31",
