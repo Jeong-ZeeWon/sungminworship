@@ -159,7 +159,11 @@ async function collectTables(blockId, { depth = 0, maxDepth = 0, out = [] } = {}
       continue;
     }
     if (block.type === 'child_page' && depth < maxDepth) {
-      childPageTitles.push(block.child_page && block.child_page.title ? block.child_page.title : block.id);
+      const title = block.child_page && block.child_page.title ? block.child_page.title : '';
+      // '이전·지난·과거' 기록용 하위 페이지는 지금 쓰는 일정 원본이 아닙니다.
+      // (예: 「주일 성경 본문, 제목(이전)」 표는 날짜가 실제 주일과 어긋나 현재 표를 덮어쓸 수 있습니다.)
+      if (/이전|지난|과거/.test(title)) continue;
+      childPageTitles.push(title || block.id);
       await collectTables(block.id, { depth: depth + 1, maxDepth, out });
     }
   }
@@ -265,13 +269,13 @@ const COLUMN_SPECS = {
       { target: 'staff', key: '2부 자막', aliases: ['2부자막'] },
       { target: 'staff', key: '3부 자막', aliases: ['3부자막'] },
       { target: 'staff', key: '1부 찬양', aliases: ['1부찬양'] },
-      { target: 'staff', key: '2부 찬양', aliases: ['2부찬양'] }
-    ],
-    fields: [
-      { key: 'passage', aliases: ['본문', '성경본문', '본문말씀'] },
-      { key: 'title', aliases: ['제목', '설교제목'] },
-      { key: 'preacher', aliases: ['설교', '설교자', '강사'] },
-      { key: 'week', aliases: ['주차', '주'] }
+      { target: 'staff', key: '2부 찬양', aliases: ['2부찬양'] },
+      // 아래 항목은 mapColumns가 spec.targets만 훑기 때문에 target:'field'로 targets 안에 있어야 읽힙니다.
+      // (예전에는 targets 밖의 fields 배열에 있어 본문·제목 열을 하나도 찾지 못했습니다.)
+      { target: 'field', key: 'passage', aliases: ['본문', '성경본문', '본문말씀'] },
+      { target: 'field', key: 'title', aliases: ['제목', '설교제목'] },
+      { target: 'field', key: 'preacher', aliases: ['설교', '설교자', '강사'] },
+      { target: 'field', key: 'week', aliases: ['주차', '주'] }
     ],
     fallback: {
       // 기존 buildSun()이 쓰던 열 순서: 날짜, 1부사회, 2부사회, 3부사회, (빈칸), 1부PD, 1부자막, (빈칸), 2부PD
@@ -435,6 +439,27 @@ function parseDateCell(text, ref = TODAY, expectedDow = -1) {
   if (!candidates.length) return null;
 
   const inWindow = candidate => candidate.diffDays >= -PAST_DAYS && candidate.diffDays <= FUTURE_DAYS;
+
+  // 표에 적힌 연도가 잘못되어(예: 2027년 일정을 2026년으로 적음) 그 해가 표시 범위 밖이고
+  // 요일도 예배 요일과 맞지 않으면, 요일이 맞는 다른 해를 후보로 더합니다.
+  // (주일 표의 2026-01-03은 토요일이지만 2027-01-03은 주일입니다.)
+  if (expectedDow >= 0 && !candidates.some(candidate => inWindow(candidate) && candidate.dow === expectedDow)) {
+    const match = String(text || '').trim().match(/(?:(\d{4})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/);
+    if (match) {
+      const month = Number(match[2]);
+      const day = Number(match[3]);
+      for (let year = ref.getUTCFullYear() - 1; year <= ref.getUTCFullYear() + 2; year++) {
+        const date = new Date(Date.UTC(year, month - 1, day));
+        if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) continue;
+        if (date.getUTCDay() !== expectedDow) continue;
+        const iso = date.toISOString().slice(0, 10);
+        const diffDays = Math.round((date.getTime() - ref.getTime()) / 86400000);
+        if (diffDays < -PAST_DAYS || diffDays > FUTURE_DAYS) continue;
+        if (candidates.some(candidate => candidate.date === iso)) continue;
+        candidates.push({ date: iso, year, dow: expectedDow, dowOk: true, diffDays });
+      }
+    }
+  }
   let pool = candidates;
   if (expectedDow >= 0) {
     const dowMatch = candidates.filter(candidate => candidate.dow === expectedDow);

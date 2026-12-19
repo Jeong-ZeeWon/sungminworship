@@ -41,9 +41,9 @@ function renderLeaders(){
   const year=new Date().getFullYear();
   const startDate=new Date(year,sm-1,sd);
   const weekLabel=sm===em?`${year}년 ${sm}월 ${sd}일 — ${ed}일`:`${year}년 ${sm}월 ${sd}일 — ${em}월 ${ed}일`;
-  const chipP=name=>`<span class="ldr2-chip ${name==='목사님'?'ldr2-chip-pastor':'ldr2-chip-sermon'}">${name}</span>`;
+  const chipP=(name,kind)=>{let value=String(name||'');let role=kind||'';const m=value.match(/^\s*찬양\s*[\/／:：·\-]\s*(.+)$/);if(m){role='찬양';value=m[1].trim();}if(!value)return'';if(role==='찬양')return`<span class="ldr2-chip ldr2-chip-praise">찬양</span><br><span class="ldr2-chip ldr2-chip-sermon">${value}</span>`;return`<span class="ldr2-chip ${value==='목사님'?'ldr2-chip-pastor':'ldr2-chip-sermon'}">${value}</span>`;};
   const dayHeaders=L.dawn.days.map((d,i)=>{const dt=new Date(startDate);dt.setDate(sd+i);return`<th>${d}<small>${dt.getDate()}일</small></th>`;}).join('');
-  const pRow=L.dawn.preacher.map(v=>`<td>${chipP(v)}</td>`).join('');
+  const pRow=L.dawn.preacher.map((v,i)=>`<td>${chipP(v,L.dawn.kind&&L.dawn.kind[i])}</td>`).join('');
   const cRow=L.dawn.caption.map(v=>`<td><span class="ldr2-chip ldr2-chip-sub">${v}</span></td>`).join('');
   const aRow=L.dawn.accomp.map(v=>`<td><span class="ldr2-chip ldr2-chip-plain">${v}</span></td>`).join('');
   const roleRow=(label,value)=>value?`<div class="ldr2-role-row"><span class="ldr2-role-tag">${label}</span><span class="ldr2-role-val">${value}</span></div>`:'';

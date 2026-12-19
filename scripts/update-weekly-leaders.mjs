@@ -142,18 +142,49 @@ function expandDays(spec) {
   return out;
 }
 
+// 「찬양/윤수신 목사」처럼 역할이 앞에 붙은 표기를 역할과 이름으로 나눕니다.
+// 역할 표시가 없으면 role은 빈 문자열입니다.
+function splitRole(raw) {
+  const text = String(raw || '').trim();
+  const match = text.match(/^(찬양)\s*[\/／:：·\-]\s*(.+)$/);
+  if (match) return { role: match[1], name: normalizeName(match[2]) };
+  return { role: '', name: normalizeName(text) };
+}
+
 function distribute(value) {
   const arr = Array(6).fill('');
   const text = String(value || '');
   const matches = text.matchAll(/([^(),]+?)\s*\(([^)]*)\)/g);
 
   for (const match of matches) {
-    const name = normalizeName(match[1]);
+    const { name } = splitRole(match[1]);
+    if (!name) continue;
     const days = expandDays(match[2]);
     days.forEach(i => { arr[i] = name; });
   }
 
   return arr;
+}
+
+// 새벽기도 설교 줄은 「찬양/이름(요일)」 표기를 포함할 수 있습니다.
+// 이름은 이름대로 잡고, 그 날이 찬양인지(설교인지)를 kind 배열에 함께 남깁니다.
+function distributeDawnPreacher(value) {
+  const names = Array(6).fill('');
+  const kind = Array(6).fill('설교');
+  const text = String(value || '');
+  const matches = text.matchAll(/([^(),]+?)\s*\(([^)]*)\)/g);
+
+  for (const match of matches) {
+    const { role, name } = splitRole(match[1]);
+    if (!name) continue;
+    const days = expandDays(match[2]);
+    days.forEach(i => {
+      names[i] = name;
+      kind[i] = role === '찬양' ? '찬양' : '설교';
+    });
+  }
+
+  return { names, kind };
 }
 
 function prayer(value) {
@@ -175,6 +206,8 @@ const wed = section(lines, wedKey);
 const fri = section(lines, friKey);
 const sun = section(lines, sunKey);
 
+const dawnPreacher = distributeDawnPreacher(after(dawn, '설교'));
+
 const leaders = {
   title: '한 주간 예배 담당자',
   subtitle: '이번 주 예배 담당자',
@@ -184,7 +217,8 @@ const leaders = {
   week: weekLabel(dawn[0]),
   dawn: {
     days: dayNames,
-    preacher: distribute(after(dawn, '설교')),
+    preacher: dawnPreacher.names,
+    kind: dawnPreacher.kind,
     caption: distribute(after(dawn, '자막')),
     accomp: distribute(after(dawn, '반주'))
   },
